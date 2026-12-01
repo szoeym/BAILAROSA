@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Baila Rosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #666666;
+      color: #111111;
+      background: url('./images/BGBAILA.jpg') center/cover fixed no-repeat;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background-color: #f13b8c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 32px;
+      border-bottom: 4px solid #000000;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 105px;
+      height: 105px;
+      object-fit: contain;
+      margin: -14px 0;
+      filter: drop-shadow(2px 3px 0px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-title {
+      font-family: 'Metal Mania', cursive;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      color: #000000;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      background-color: #ffffff;
+      color: #000000;
+      text-decoration: none;
+      font-family: 'Metal Mania', cursive;
+      font-size: 1.2rem;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 2px solid #000000;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: #000000;
+      color: #f13b8c;
+      transform: translateY(-2px);
+    }
+
+    .contact-wrapper {
+      max-width: 1120px;
+      margin: 42px auto;
+      padding: 0 24px 50px;
+    }
+
+    .contact-card {
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 3px solid #000000;
+      border-radius: 36px;
+      padding: 36px 42px 44px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-heading {
+      font-family: 'Metal Mania', cursive;
+      color: #f13b8c;
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      letter-spacing: 2px;
+      text-align: center;
+      -webkit-text-stroke: 1.2px #000000;
+      text-shadow: 2px 3px 0px #000000;
+      margin-bottom: 30px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #111111;
+    }
+
+    .contact-info a {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      color: #f13b8c;
+      text-decoration: underline;
+    }
+
+    .survey-form {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .form-table {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid #222222;
+      background-color: #ffffff;
+    }
+
+    .form-cell {
+      border: 1px solid #222222;
+    }
+
+    .form-cell-full {
+      grid-column: span 2;
+    }
+
+    .form-table input[type="text"],
+    .form-table input[type="email"],
+    .form-table input[type="tel"],
+    .form-table textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 12px 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111111;
+      background: transparent;
+    }
+
+    .form-table input::placeholder,
+    .form-table textarea::placeholder {
+      color: #222222;
+      opacity: 1;
+    }
+
+    .form-table input:focus,
+    .form-table textarea:focus {
+      background-color: #fff2f8;
+    }
+
+    .form-table textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background-color: #f13b8c;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 46px;
+      border: 2px solid #000000;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #000000;
+      color: #f13b8c;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 860px) {
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 20px;
+      }
+
+      .brand-logo {
+        width: 85px;
+        height: 85px;
+        margin: 0;
+      }
+
+      .brand-title {
+        font-size: 2.4rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .form-table {
+        grid-template-columns: 1fr;
+      }
+
+      .form-cell-full {
+        grid-column: span 1;
+      }
+
+      .submit-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="./images/BAILOGO.png" alt="Baila Rosa Logo" class="brand-logo" />
+      <span class="brand-title">BAILA ROSA</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="ABOUT.html">ABOUT</a>
+      <a href="ACHIEVEMENTS.html">ACHIEVEMENTS</a>
+      <a href="CONTACT.html" class="active">CONTACT</a>
+    </nav>
+  </header>
+
+  <main class="contact-wrapper">
+    <section class="contact-card">
+      <h1 class="contact-heading">CONTACT US!</h1>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div>
+            <p>IG <a href="https://instagram.com" target="_blank">@bailarosacsrm</a></p>
+            <p>Colegio de Sta. Rosa - Makati</p>
+            <p>Facebook: Jonie Gomez, Szoey Marcaida</p>
+          </div>
+
+          <div>
+            <p><a href="tel:09490122026">09490122026</a></p>
+          </div>
+
+          <div>
+            <p><a href="mailto:jlrgomez@csr.edu.ph">jlrgomez@csr.edu.ph</a></p>
+            <p><a href="mailto:smarcaida@csr.edu.ph">smarcaida@csr.edu.ph</a></p>
+          </div>
+        </div>
+
+        <form class="survey-form" action="mailto:jlrgomez@csr.edu.ph?cc=smarcaida@csr.edu.ph&subject=Baila%20Rosa%20Inquiry" method="post" enctype="text/plain">
+          <div class="form-table">
+            <div class="form-cell">
+              <input type="text" id="fname" name="First Name" placeholder="FIRST NAME" required />
+            </div>
+
+            <div class="form-cell">
+              <input type="text" id="lname" name="Last Name" placeholder="LAST NAME" required />
+            </div>
+
+            <div class="form-cell">
+              <input type="email" id="email" name="Email" placeholder="EMAIL" required />
+            </div>
+
+            <div class="form-cell">
+              <input type="tel" id="phone" name="Phone" placeholder="PHONE" />
+            </div>
+
+            <div class="form-cell form-cell-full">
+              <textarea id="message" name="Message" placeholder="TYPE YOUR MESSAGE HERE..." required></textarea>
+            </div>
+          </div>
+
+          <input type="submit" value="SUBMIT" class="submit-btn" />
+        </form>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
